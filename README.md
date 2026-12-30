@@ -1,25 +1,14 @@
 # OpenVetCalc
 
-A small, bilingual toolkit for veterinarians and veterinary students. This first prototype estimates resting energy requirement (RER) in dogs and cats.
+[Open the dashboard](https://palm4430.github.io/OpenVetCalc/) or open index.html offline. The bilingual calculator runs locally without external dependencies. Use EN or ไทย to switch language and the moon button to toggle dark mode.
 
-## Try it
+## Educational prototype for dogs and cats
 
-Download the files together and open `index.html` in a browser. Enter a body weight in kilograms. The calculation runs locally without sending patient information to a server.
+- Resting energy requirement (kcal/day) = 70 × weight (kg)^0.75. This estimate alone cannot determine a feeding plan. [AAHA guidelines](https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/new-2021-aaha-nutrition-and-weight-management-guidelines-with-ref.pdf)
+- Constant rate infusion (mL/hr) = prescribed dose (mg/kg/hr) × weight (kg) ÷ final concentration (mg/mL). Multiply µg/kg/min by 60/1000 to obtain mg/kg/hr. [CVMA reference](https://www.canadianveterinarians.net/media/he2lvokj/constant-rate-infusions-2023.pdf)
 
-For example, 4 kg gives **198.0 kcal/day** after rounding to one decimal place.
+Clinical validation is pending. Independently check all calculations. CRI results display up to six significant figures. The calculator does not verify drug doses, compatibility, fluid limits or pump settings. Use the final concentration after mixing. Reset all fields between patients.
 
-## Method and limits
+## Development
 
-RER (kcal/day) = 70 × (body weight in kg)^0.75
-
-Source: [2021 AAHA Nutrition and Weight Management Guidelines for Dogs and Cats](https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/new-2021-aaha-nutrition-and-weight-management-guidelines-with-ref.pdf).
-
-This educational prototype has not undergone clinical validation. RER alone does not determine a feeding plan. A veterinarian should select the appropriate weight and assess the patient's condition and energy needs.
-
-## Contribute
-
-Run `node test.js` to check the formula and input validation. To report a discrepancy, [open an issue](https://github.com/palm4430/OpenVetCalc/issues) with a synthetic example, expected value, observed value and reference. Omit patient and client identifiers.
-
-## License
-
-MIT. See LICENSE.
+Run node test.js to check the embedded functions. Submit issues using synthetic data only. Include units and a reproducible example. MIT license.
