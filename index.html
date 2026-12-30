@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenVetCalc · RER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5f2;color:#123d3b;font:17px/1.6 system-ui,sans-serif}main{max-width:570px;margin:5vh auto;padding:20px}header{display:flex;align-items:center;gap:10px;font-size:21px}b{background:#076b61;color:white;border-radius:12px;width:38px;text-align:center;font-size:24px}section{background:white;border:1px solid #d9e6e2;border-radius:22px;padding:clamp(18px,5vw,32px);margin:22px 0;box-shadow:0 12px 40px #1649400a}h1{font-size:clamp(22px,5vw,29px);margin:0}p{margin:0 0 24px;color:#526e6b}label{font-weight:600}input,button{font:inherit;padding:11px;border-radius:10px;border:1px solid #91aea9;color:inherit;background:white}div{display:flex;gap:9px;margin:8px 0 20px}input{width:100%;min-width:0;font-size:21px}button{white-space:nowrap;cursor:pointer}article{padding:20px;background:#104941;color:#f8fffc;border-radius:15px}output{font-size:37px;display:block;color:#aeefda;font-weight:700;overflow-wrap:anywhere}small,a{color:#476660}small{display:block;margin:12px 0;font-size:15px}
+</style>
+<main><header><b>+</b> OpenVetCalc</header>
+<section><h1>พลังงานขณะพัก (RER)</h1><p>Resting energy requirement · สุนัขและแมว</p>
+<label for="kg">น้ำหนักตัว / Body weight (kg)</label>
+<div><input type="number" inputmode="decimal" id="kg" step="any" min="0" placeholder="เช่น 4"><button id="reset">ล้างค่า</button></div>
+<article>RER · kcal/day<output id="result" for="kg" aria-live="polite">—</output>70 × kg<sup>0.75</sup></article>
+<small>ต้นแบบเพื่อการศึกษา ยังไม่ผ่านการตรวจสอบทางคลินิก ค่า RER เพียงอย่างเดียวใช้กำหนดปริมาณอาหารต่อวันไม่ได้</small>
+<a href="https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/new-2021-aaha-nutrition-and-weight-management-guidelines-with-ref.pdf">AAHA Nutrition Guidelines ↗</a></section></main>
+<script src="rer.js"></script>
+<script>
+const field = document.querySelector('#kg')
+function update() {
+  const value = rer(field.valueAsNumber)
+  document.querySelector('#result').value = value === null
+    ? (field.value || field.validity.badInput ? 'กรอกค่ามากกว่า 0' : '—')
+    : value < 0.05 ? '< 0.1' : value.toFixed(1)
+}
+field.oninput = update
+document.querySelector('#reset').onclick = () => { field.value = ''; update(); field.focus() }
+update()
+</script></html>
